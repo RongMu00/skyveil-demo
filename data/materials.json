@@ -1,0 +1,159 @@
+{
+    "white_diamond": {
+        "metal": [
+            "Platinum 950",
+            "18k White Gold",
+            "18k Yellow Gold",
+            "18k Rose Gold"
+        ],
+        "stone_cuts": [
+            "Round Brilliant",
+            "Oval",
+            "Princess",
+            "Cushion",
+            "Emerald"
+        ],
+        "stone_sizes": [
+            "0.25ct",
+            "0.5ct",
+            "0.75ct",
+            "1.0ct",
+            "1.5ct"
+        ],
+        "chain_types": [
+            "Cable",
+            "Rope",
+            "Box",
+            "Snake"
+        ],
+        "finishes": [
+            "Polished",
+            "Matte",
+            "Hammered"
+        ]
+    },
+    "white_sapphire": {
+        "metal": [
+            "Platinum 950",
+            "18k White Gold",
+            "Sterling Silver"
+        ],
+        "stone_cuts": [
+            "Round Brilliant",
+            "Oval",
+            "Cushion"
+        ],
+        "stone_sizes": [
+            "0.25ct",
+            "0.5ct",
+            "1.0ct"
+        ],
+        "chain_types": [
+            "Cable",
+            "Box",
+            "Snake"
+        ],
+        "finishes": [
+            "Polished",
+            "Matte"
+        ]
+    },
+    "moonstone": {
+        "metal": [
+            "18k White Gold",
+            "18k Yellow Gold",
+            "Sterling Silver"
+        ],
+        "stone_cuts": [
+            "Oval",
+            "Round",
+            "Cabochon"
+        ],
+        "stone_sizes": [
+            "Small",
+            "Medium",
+            "Large"
+        ],
+        "chain_types": [
+            "Cable",
+            "Rope"
+        ],
+        "finishes": [
+            "Polished",
+            "Matte"
+        ]
+    },
+    "colored_gemstone": {
+        "metal": [
+            "18k Yellow Gold",
+            "18k Rose Gold",
+            "18k White Gold"
+        ],
+        "stone_cuts": [
+            "Oval",
+            "Cushion",
+            "Emerald",
+            "Pear"
+        ],
+        "stone_sizes": [
+            "0.5ct",
+            "1.0ct",
+            "2.0ct"
+        ],
+        "chain_types": [
+            "Cable",
+            "Rope",
+            "Box"
+        ],
+        "finishes": [
+            "Polished"
+        ]
+    },
+    "no_stone": {
+        "metal": [
+            "Platinum 950",
+            "18k White Gold",
+            "18k Yellow Gold",
+            "18k Rose Gold",
+            "Sterling Silver"
+        ],
+        "stone_cuts": [],
+        "stone_sizes": [],
+        "chain_types": [
+            "Cable",
+            "Rope",
+            "Box",
+            "Snake",
+            "Figaro"
+        ],
+        "finishes": [
+            "Polished",
+            "Matte",
+            "Hammered",
+            "Brushed"
+        ]
+    },
+    "default": {
+        "metal": [
+            "18k White Gold",
+            "18k Yellow Gold",
+            "Sterling Silver"
+        ],
+        "stone_cuts": [
+            "Round Brilliant",
+            "Oval"
+        ],
+        "stone_sizes": [
+            "0.25ct",
+            "0.5ct",
+            "1.0ct"
+        ],
+        "chain_types": [
+            "Cable",
+            "Box"
+        ],
+        "finishes": [
+            "Polished"
+        ]
+    }
+}

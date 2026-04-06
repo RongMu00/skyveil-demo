@@ -1,0 +1,50 @@
+{
+    "base_price": {
+        "necklace": 300,
+        "ring": 250,
+        "earring": 200,
+        "bracelet": 280
+    },
+    "metal_multiplier": {
+        "Platinum 950": 2.5,
+        "18k White Gold": 1.8,
+        "18k Yellow Gold": 1.6,
+        "18k Rose Gold": 1.6,
+        "Sterling Silver": 1.0
+    },
+    "stone_price": {
+        "white_diamond": {
+            "0.25ct": 400,
+            "0.5ct": 900,
+            "0.75ct": 1500,
+            "1.0ct": 2500,
+            "1.5ct": 4500
+        },
+        "white_sapphire": {
+            "0.25ct": 80,
+            "0.5ct": 150,
+            "1.0ct": 280
+        },
+        "moonstone": {
+            "Small": 60,
+            "Medium": 120,
+            "Large": 200
+        },
+        "colored_gemstone": {
+            "0.5ct": 200,
+            "1.0ct": 450,
+            "2.0ct": 900
+        },
+        "no_stone": {
+            "none": 0
+        }
+    },
+    "finish_price": {
+        "Polished": 0,
+        "Matte": 30,
+        "Hammered": 50,
+        "Brushed": 40
+    },
+    "currency": "USD",
+    "tax_rate": 0.08
+}

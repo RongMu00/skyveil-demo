@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+anthropic
+python-dotenv
+pydantic
+pydantic-settings
+numpy-stl
+pillow
+httpx

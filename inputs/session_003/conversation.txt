@@ -1,0 +1,13 @@
+[USER] I want vintage-style white gold drop earrings with a halo stone setting, hypoallergenic material
+[PLATFORM] Vintage white gold drop earrings with a halo setting would be gorgeous, that combination has such soft old-world charm. For hypoallergenic wear, I’d lean toward nickel-free white gold, or even platinum if you want the safest and most luxe option, and a milgrain halo would make the vintage feel really sing. Do you want a diamond center, or a colored stone for more personality?
+[USER] diamond center
+[PLATFORM] I’ve generated 4 vintage-inspired white gold drop earring concepts with diamond halo centers for you. Take a look and tell me which one feels most like you. You can click any image to see it in 3D.
+
+[IMAGES_GENERATED]
+[IMG][file=round1/r1_image_1.png][IMG_END]
+[IMG][file=round1/r1_image_2.png][IMG_END]
+[IMG][file=round1/r1_image_3.png][IMG_END]
+[IMG][file=round1/r1_image_4.png][IMG_END]
+[USER_SELECTED][file=round1/r1_image_4.png][USER_SELECTED_END]
+[3D_GENERATED][source=round1/r1_selected.png][file=round1/r1_model.stl][3D_GENERATED_END]
+[IMAGES_GENERATED_END]
