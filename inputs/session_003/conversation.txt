@@ -9,5 +9,5 @@
 [IMG][file=round1/r1_image_3.png][IMG_END]
 [IMG][file=round1/r1_image_4.png][IMG_END]
 [USER_SELECTED][file=round1/r1_image_4.png][USER_SELECTED_END]
-[3D_GENERATED][source=round1/r1_selected.png][file=round1/r1_model.stl][3D_GENERATED_END]
+[3D_GENERATED][id=ZWM9RG][source=round1/r1_selected.png][file=round1/r1_model.stl][3D_GENERATED_END]
 [IMAGES_GENERATED_END]

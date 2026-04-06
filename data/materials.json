@@ -1,159 +1,289 @@
 {
-    "white_diamond": {
-        "metal": [
-            "Platinum 950",
-            "18k White Gold",
-            "18k Yellow Gold",
-            "18k Rose Gold"
-        ],
-        "stone_cuts": [
-            "Round Brilliant",
-            "Oval",
-            "Princess",
-            "Cushion",
-            "Emerald"
-        ],
-        "stone_sizes": [
-            "0.25ct",
-            "0.5ct",
-            "0.75ct",
-            "1.0ct",
-            "1.5ct"
-        ],
-        "chain_types": [
-            "Cable",
-            "Rope",
-            "Box",
-            "Snake"
-        ],
-        "finishes": [
-            "Polished",
-            "Matte",
-            "Hammered"
+    "necklace": {
+        "material_questions": [
+            {
+                "id": "metal",
+                "label": "Metal",
+                "type": "single_select",
+                "options_key": "metals_by_family",
+                "required": true
+            },
+            {
+                "id": "center_stone",
+                "label": "Center Stone",
+                "type": "single_select",
+                "options_key": "stones_by_category",
+                "required": true
+            },
+            {
+                "id": "stone_shape",
+                "label": "Stone Shape",
+                "type": "single_select",
+                "options": ["Round Brilliant", "Oval", "Pear", "Marquise", "Cushion"],
+                "stl_hint": "suggested_stone_shapes",
+                "required": true
+            },
+            {
+                "id": "stone_size",
+                "label": "Stone Size",
+                "type": "single_select",
+                "options": ["0.25ct", "0.5ct", "0.75ct", "1.0ct"],
+                "required": true
+            },
+            {
+                "id": "chain_style",
+                "label": "Chain Style",
+                "type": "single_select",
+                "options": ["Cable", "Box", "Rope", "Snake", "Figaro"],
+                "required": true
+            },
+            {
+                "id": "chain_length",
+                "label": "Chain Length",
+                "type": "single_select",
+                "options": ["14 inch", "16 inch", "18 inch", "20 inch", "24 inch"],
+                "required": true
+            },
+            {
+                "id": "finish",
+                "label": "Finish",
+                "type": "single_select",
+                "options": ["Polished", "Matte", "Hammered", "Brushed"],
+                "required": false
+            },
+            {
+                "id": "design_pattern",
+                "label": "Design Pattern",
+                "type": "single_select",
+                "options": ["Solitaire", "Halo", "Pendant", "Crescent Moon", "Cluster", "Eternity"],
+                "required": false
+            },
+            {
+                "id": "style",
+                "label": "Design Language",
+                "type": "single_select",
+                "options": ["Minimalist", "Vintage", "Modern", "Celestial", "Nature Inspired", "Bold"],
+                "required": false
+            },
+            {
+                "id": "technical_constraints",
+                "label": "Special Requirements",
+                "type": "multi_select",
+                "options": ["Hypoallergenic", "Lightweight",
+                           "Conflict-free Stone", "Recycled Metal"],
+                "required": false
+            }
         ]
     },
-    "white_sapphire": {
-        "metal": [
-            "Platinum 950",
-            "18k White Gold",
-            "Sterling Silver"
-        ],
-        "stone_cuts": [
-            "Round Brilliant",
-            "Oval",
-            "Cushion"
-        ],
-        "stone_sizes": [
-            "0.25ct",
-            "0.5ct",
-            "1.0ct"
-        ],
-        "chain_types": [
-            "Cable",
-            "Box",
-            "Snake"
-        ],
-        "finishes": [
-            "Polished",
-            "Matte"
+    "ring": {
+        "material_questions": [
+            {
+                "id": "metal",
+                "label": "Metal",
+                "type": "single_select",
+                "options_key": "metals_by_family",
+                "required": true
+            },
+            {
+                "id": "center_stone",
+                "label": "Center Stone",
+                "type": "single_select",
+                "options_key": "stones_by_category",
+                "required": true
+            },
+            {
+                "id": "stone_shape",
+                "label": "Stone Shape",
+                "type": "single_select",
+                "options": ["Round Brilliant", "Oval", "Princess",
+                           "Cushion", "Emerald", "Pear"],
+                "stl_hint": "suggested_stone_shapes",
+                "required": true
+            },
+            {
+                "id": "stone_size",
+                "label": "Stone Size",
+                "type": "single_select",
+                "options": ["0.25ct", "0.5ct", "0.75ct",
+                           "1.0ct", "1.5ct", "2.0ct"],
+                "required": true
+            },
+            {
+                "id": "ring_size",
+                "label": "Ring Size (US)",
+                "type": "single_select",
+                "options": ["5", "5.5", "6", "6.5",
+                           "7", "7.5", "8", "8.5"],
+                "required": true
+            },
+            {
+                "id": "finish",
+                "label": "Finish",
+                "type": "single_select",
+                "options": ["Polished", "Matte", "Hammered", "Brushed"],
+                "required": false
+            },
+            {
+                "id": "design_pattern",
+                "label": "Design Pattern",
+                "type": "single_select",
+                "options": ["Solitaire", "Halo", "Pendant", "Crescent Moon", "Cluster", "Eternity"],
+                "required": false
+            },
+            {
+                "id": "style",
+                "label": "Design Language",
+                "type": "single_select",
+                "options": ["Minimalist", "Vintage", "Modern", "Celestial", "Nature Inspired", "Bold"],
+                "required": false
+            },
+            {
+                "id": "technical_constraints",
+                "label": "Special Requirements",
+                "type": "multi_select",
+                "options": ["Hypoallergenic", "Lightweight",
+                           "Conflict-free Stone", "Recycled Metal"],
+                "required": false
+            }
         ]
     },
-    "moonstone": {
-        "metal": [
-            "18k White Gold",
-            "18k Yellow Gold",
-            "Sterling Silver"
-        ],
-        "stone_cuts": [
-            "Oval",
-            "Round",
-            "Cabochon"
-        ],
-        "stone_sizes": [
-            "Small",
-            "Medium",
-            "Large"
-        ],
-        "chain_types": [
-            "Cable",
-            "Rope"
-        ],
-        "finishes": [
-            "Polished",
-            "Matte"
+    "earring": {
+        "material_questions": [
+            {
+                "id": "metal",
+                "label": "Metal",
+                "type": "single_select",
+                "options_key": "metals_by_family",
+                "required": true
+            },
+            {
+                "id": "center_stone",
+                "label": "Center Stone",
+                "type": "single_select",
+                "options_key": "stones_by_category",
+                "required": true
+            },
+            {
+                "id": "stone_size",
+                "label": "Stone Size",
+                "type": "single_select",
+                "options": ["0.15ct each", "0.25ct each", "0.5ct each"],
+                "required": true
+            },
+            {
+                "id": "backing_type",
+                "label": "Backing Type",
+                "type": "single_select",
+                "options": ["Push Back", "Lever Back",
+                           "Screw Back", "Huggie"],
+                "required": true
+            },
+            {
+                "id": "finish",
+                "label": "Finish",
+                "type": "single_select",
+                "options": ["Polished", "Matte"],
+                "required": false
+            },
+            {
+                "id": "style",
+                "label": "Design Language",
+                "type": "single_select",
+                "options": ["Minimalist", "Vintage", "Modern", "Celestial", "Nature Inspired", "Bold"],
+                "required": false
+            },
+            {
+                "id": "design_pattern",
+                "label": "Design Pattern",
+                "type": "single_select",
+                "options": ["Solitaire", "Halo", "Pendant", "Crescent Moon", "Cluster", "Eternity"],
+                "required": false
+            },
+            {
+                "id": "technical_constraints",
+                "label": "Special Requirements",
+                "type": "multi_select",
+                "options": ["Hypoallergenic", "Lightweight", "Secure Backing"],
+                "required": false
+            }
         ]
     },
-    "colored_gemstone": {
-        "metal": [
-            "18k Yellow Gold",
-            "18k Rose Gold",
-            "18k White Gold"
-        ],
-        "stone_cuts": [
-            "Oval",
-            "Cushion",
-            "Emerald",
-            "Pear"
-        ],
-        "stone_sizes": [
-            "0.5ct",
-            "1.0ct",
-            "2.0ct"
-        ],
-        "chain_types": [
-            "Cable",
-            "Rope",
-            "Box"
-        ],
-        "finishes": [
-            "Polished"
+    "bracelet": {
+        "material_questions": [
+            {
+                "id": "metal",
+                "label": "Metal",
+                "type": "single_select",
+                "options_key": "metals_by_family",
+                "required": true
+            },
+            {
+                "id": "center_stone",
+                "label": "Stone",
+                "type": "single_select",
+                "options_key": "stones_by_category",
+                "required": false
+            },
+            {
+                "id": "stone_size",
+                "label": "Stone Size",
+                "type": "single_select",
+                "options": ["0.25ct", "0.5ct", "0.75ct", "1.0ct"],
+                "required": false
+            },
+            {
+                "id": "bracelet_length",
+                "label": "Bracelet Length",
+                "type": "single_select",
+                "options": ["6.5 inch", "7 inch", "7.5 inch", "8 inch"],
+                "required": true
+            },
+            {
+                "id": "clasp_type",
+                "label": "Clasp Type",
+                "type": "single_select",
+                "options": ["Lobster Clasp", "Toggle Clasp", "Box Clasp", "Magnetic"],
+                "required": true
+            },
+            {
+                "id": "finish",
+                "label": "Finish",
+                "type": "single_select",
+                "options": ["Polished", "Matte", "Hammered", "Brushed"],
+                "required": false
+            },
+            {
+                "id": "technical_constraints",
+                "label": "Special Requirements",
+                "type": "multi_select",
+                "options": ["Hypoallergenic", "Lightweight",
+                        "Conflict-free Stone", "Recycled Metal"],
+                "required": false
+            }
         ]
     },
-    "no_stone": {
-        "metal": [
-            "Platinum 950",
-            "18k White Gold",
-            "18k Yellow Gold",
-            "18k Rose Gold",
-            "Sterling Silver"
-        ],
-        "stone_cuts": [],
-        "stone_sizes": [],
-        "chain_types": [
-            "Cable",
-            "Rope",
-            "Box",
-            "Snake",
-            "Figaro"
-        ],
-        "finishes": [
-            "Polished",
-            "Matte",
-            "Hammered",
-            "Brushed"
-        ]
+    "metals_by_family": {
+        "white_metal": ["Platinum 950", "18k White Gold", "Sterling Silver"],
+        "yellow_metal": ["18k Yellow Gold", "14k Yellow Gold"],
+        "rose_metal": ["18k Rose Gold", "14k Rose Gold"],
+        "default": ["18k White Gold", "18k Yellow Gold", "Sterling Silver"]
     },
-    "default": {
-        "metal": [
-            "18k White Gold",
-            "18k Yellow Gold",
-            "Sterling Silver"
-        ],
-        "stone_cuts": [
-            "Round Brilliant",
-            "Oval"
-        ],
-        "stone_sizes": [
-            "0.25ct",
-            "0.5ct",
-            "1.0ct"
-        ],
-        "chain_types": [
-            "Cable",
-            "Box"
-        ],
-        "finishes": [
-            "Polished"
-        ]
+    "stones_by_category": {
+        "white_diamond": ["Natural White Diamond", "Lab-grown Diamond"],
+        "white_sapphire": ["White Sapphire", "White Topaz", "Moissanite"],
+        "moonstone": ["Rainbow Moonstone", "White Moonstone"],
+        "colored_gemstone": ["Blue Sapphire", "Emerald", "Ruby", "Amethyst"],
+        "default": ["White Diamond", "White Sapphire", "Moissanite"]
+    },
+    "stl_shape_hints": {
+        "tall_vertical": {
+            "suggested_stone_shapes": ["Oval", "Pear", "Marquise"]
+        },
+        "balanced": {
+            "suggested_stone_shapes": ["Round Brilliant", "Cushion", "Princess"]
+        },
+        "wide_horizontal": {
+            "suggested_stone_shapes": ["Emerald", "Cushion", "Oval"]
+        }
     }
 }

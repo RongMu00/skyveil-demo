@@ -6,52 +6,83 @@ class OrderTrigger(BaseModel):
     selected_model_id: str
     mode: Optional[str] = None
 
+class GeometryInfo(BaseModel):
+    shape_profile: str
+    structural_form: str
+    detail_level: str
+    height_to_width: float
+    depth_to_width: float
+
+class FieldState(BaseModel):
+    value: Optional[str] = None
+    state: Literal["confirmed", "suggested", "unknown"]
+    source: Optional[str] = None
+
 class JewelrySpec(BaseModel):
-    jewelry_type: Optional[str] = None
-    metal: Optional[str] = None
-    stone_category: Optional[str] = None
-    stone_cut: Optional[str] = None
-    stone_size: Optional[str] = None
-    setting_style: Optional[str] = None
-    band_profile: Optional[str] = None
-    chain_type: Optional[str] = None
-    style: Optional[str] = None
-    max_length_mm: Optional[float] = None
-    max_width_mm: Optional[float] = None
+    jewelry_type: FieldState
+    center_stone_category: FieldState
+    metal_family: FieldState
+    style: FieldState
+    design_pattern: FieldState
+    technical_constraints: list[str] = []
     confidence: Literal["high", "medium", "low"] = "low"
     conflicts: list[str] = []
 
-class MaterialOption(BaseModel):
-    metal: list[str]
-    stone_cuts: list[str]
-    stone_sizes: list[str]
-    chain_types: Optional[list[str]] = None
+# ── Selection Panel ─────────────────────────────────
+
+class SelectionQuestion(BaseModel):
+    id: str
+    label: str
+    type: str                               # single_select|multi_select
+    options: list[str]
+    pre_selected: Optional[str] = None
+    pre_selected_state: Optional[str] = None  # confirmed|suggested|unknown
+    source: Optional[str] = None            # conversation|image|3d_model
+    required: bool = True
+
+class UserSelectionOptions(BaseModel):
+    jewelry_type: str
+    questions: list[SelectionQuestion]
+
+class UserConfirmedSelections(BaseModel):
+    session_id: str
+    model_id: str
+    jewelry_type: str
+    answers: dict                           # question_id → answer
+
+# ── Panel Response ──────────────────────────────────
+
+class OrderPanelResponse(BaseModel):
+    session_id: str
+    model_id: str
+    round_num: int
+    selected_image: Optional[str] = None
+    model_file: Optional[str] = None
+    design_summary: str
+    geometry: Optional[GeometryInfo] = None
+    selection_options: UserSelectionOptions
+    spec: JewelrySpec
+    confidence: str
+
+# ── Price ───────────────────────────────────────────
 
 class PriceRequest(BaseModel):
     session_id: str
     model_id: str
     jewelry_type: str
-    metal: str
-    stone_category: str
-    stone_size: Optional[str] = None
-    finish: Optional[str] = "Polished"
+    answers: dict                           # same format as UserConfirmedSelections
 
 class PriceBreakdown(BaseModel):
     base_price: float
     stone_cost: float
     finish_cost: float
+    chain_cost: float = 0.0
+    bracelet_cost: float = 0.0
+    ring_cost: float = 0.0
+    constraint_cost: float = 0.0
     subtotal: float
     tax: float
     total: float
     currency: str = "USD"
 
-class OrderPanelResponse(BaseModel):
-    session_id: str
-    spec: JewelrySpec
-    selected_image: Optional[str] = None
-    model_file: Optional[str] = None
-    model_id: Optional[str] = None
-    round_num: Optional[int] = None
-    summary: str
-    material_options: Optional[MaterialOption] = None
-    confidence: str
+

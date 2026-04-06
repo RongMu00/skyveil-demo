@@ -14,6 +14,7 @@
     },
     "stone_price": {
         "white_diamond": {
+            "0.15ct": 200,
             "0.25ct": 400,
             "0.5ct": 900,
             "0.75ct": 1500,
@@ -21,8 +22,10 @@
             "1.5ct": 4500
         },
         "white_sapphire": {
+            "0.15ct": 40,
             "0.25ct": 80,
             "0.5ct": 150,
+            "0.75ct": 220,
             "1.0ct": 280
         },
         "moonstone": {
@@ -31,13 +34,46 @@
             "Large": 200
         },
         "colored_gemstone": {
+            "0.15ct": 20,
+            "0.25ct": 100,
             "0.5ct": 200,
+            "0.75ct": 300,
             "1.0ct": 450,
             "2.0ct": 900
         },
         "no_stone": {
             "none": 0
         }
+    },
+    "chain_length_price": {
+        "14 inch": 60,
+        "16 inch": 70,
+        "18 inch": 80,
+        "20 inch": 90,
+        "24 inch": 110
+    },
+    "bracelet_length_price": {
+    "6.5 inch": 50,
+    "7 inch":   60,
+        "7.5 inch": 70,
+        "8 inch":   80
+    },
+    "ring_size_price": {
+        "5":   10,
+        "5.5": 10,
+        "6":   10,
+        "6.5": 10,
+        "7":   12,
+        "7.5": 12,
+        "8":   12,
+        "8.5": 12
+    },
+    "technical_constraint_price": {
+        "Conflict-free Stone": 50,
+        "Recycled Metal": 80,
+        "Hypoallergenic": 0,
+        "Lightweight": 0,
+        "Secure Backing": 20
     },
     "finish_price": {
         "Polished": 0,

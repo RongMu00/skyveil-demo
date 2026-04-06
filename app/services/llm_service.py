@@ -52,7 +52,7 @@ class LLMService:
             raise ValueError("Claude returned empty response")
         
         return json.loads(raw)
-        
+
     def _build_content(
         self,
         text: str,
@@ -70,7 +70,7 @@ class LLMService:
                 "type": "image",
                 "source": {
                     "type": "base64",
-                    "media_type": "image/png",
+                    "media_type": self.image_utils._get_media_type(img["path"]),
                     "data": self.image_utils.encode_image(img["path"])
                 }
             })
@@ -83,51 +83,77 @@ class LLMService:
         return content
 
     def _system_prompt(self, mode: str) -> str:
-        
         mode_instruction = {
             "dream_mode": """
-This is a Dream Mode conversation with 1-10 scale answers.
-- Raw scale answers are ground truth
-- AI summary paragraph is supporting context only
-- If scale answers contradict AI summary, trust scale answers
-""",
+    This is Dream Mode. Raw scale answers are ground truth.
+    AI summary is supporting context only.
+    If scale answers contradict AI summary, trust scale answers.
+    """,
             "quick_prompt": """
-This is a Quick Prompt conversation with structured tag inputs.
-- Tag selections are high confidence
-- Treat them as explicit user choices
-""",
+    Structured tag inputs. Treat selections as explicit user choices.
+    """,
             "regular": """
-This is a free text conversation.
-- Extract from natural language directly
-- Later statements override earlier ones
-"""
+    Free text conversation. Later statements override earlier ones.
+    """
         }.get(mode, "")
-        
+
         return f"""
-You extract jewelry specifications from design conversations.
-{mode_instruction}
+    You extract jewelry specifications from design conversations.
+    {mode_instruction}
 
-Images provided have role labels above them:
-- USER_REFERENCE: user uploaded, highest trust for style intent
-- USER_SELECTED: user chose this generated design, high trust
-- CANDIDATE: generated but not selected, low trust
+    Image role labels:
+    - USER_SELECTED: user confirmed this design, highest trust
+    - SKETCH_REFERENCE: structural reference, use for form only
+    - STYLE_REFERENCE: mood reference, use for aesthetic only
 
-Return ONLY valid JSON matching this schema:
-{{
-    "jewelry_type": "necklace|ring|earring|bracelet|null",
-    "metal": "string or null",
-    "stone_category": "string or null",
-    "stone_cut": "string or null",
-    "stone_size": "string or null",
-    "setting_style": "string or null",
-    "band_profile": "string or null",
-    "chain_type": "string or null",
-    "style": "string or null",
-    "max_length_mm": "number or null",
-    "max_width_mm": "number or null",
-    "confidence": "high|medium|low",
-    "conflicts": ["list of conflict descriptions"]
-}}
+    The conversation may include [3D_MODEL_ANALYSIS] block.
+    Use shape profile and ratios to support extraction only.
+    Do not use STL data to override explicit user statements.
 
-No explanation. JSON only.
-"""
+    For each field return value, state, and source:
+    - state "confirmed": user explicitly stated this
+    - state "suggested": inferred from context or images
+    - state "unknown": no signal found
+
+    
+    For technical_constraints:
+    Return ONLY values from this exact list:
+    ["Hypoallergenic", "Lightweight", "Conflict-free Stone", "Recycled Metal"]
+    If the user did not explicitly mention any of these, return empty list [].
+    Do not invent constraint names.
+
+
+    Return ONLY valid JSON:
+    {{
+        "jewelry_type": {{
+            "value": "necklace|ring|earring|bracelet|null",
+            "state": "confirmed|suggested|unknown",
+            "source": "conversation|image|3d_model|null"
+        }},
+        "center_stone_category": {{
+            "value": "white_diamond|white_sapphire|moonstone|colored_gemstone|no_stone|null",
+            "state": "confirmed|suggested|unknown",
+            "source": "conversation|image|3d_model|null"
+        }},
+        "metal_family": {{
+            "value": "white_metal|yellow_metal|rose_metal|null",
+            "state": "confirmed|suggested|unknown",
+            "source": "conversation|image|3d_model|null"
+        }},
+        "style": {{
+            "value": "minimalist|vintage|modern|celestial|nature_inspired|bold|null",
+            "state": "confirmed|suggested|unknown",
+            "source": "conversation|image|3d_model|null"
+        }},
+        "design_pattern": {{
+            "value": "solitaire|halo|eternity|pendant|crescent|cluster|null",
+            "state": "confirmed|suggested|unknown",
+            "source": "conversation|image|3d_model|null"
+        }},
+        "technical_constraints": [],
+        "confidence": "high|medium|low",
+        "conflicts": []
+    }}
+
+    No explanation. JSON only.
+    """

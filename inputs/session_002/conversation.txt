@@ -57,5 +57,5 @@
 [IMG][file=round5/r5_image_3.png][IMG_END]
 [IMG][file=round5/r5_image_4.png][IMG_END]
 [USER_SELECTED][file=round5/r5_image_1.png][USER_SELECTED_END]
-[3D_GENERATED][source=round5/r5_selected.png][file=round5/r5_model.stl][3D_GENERATED_END]
+[3D_GENERATED][id=R2E4XZ][source=round5/r5_selected.png][file=round5/r5_model.stl][3D_GENERATED_END]
 [IMAGES_GENERATED_END]
